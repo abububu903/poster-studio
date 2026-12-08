@@ -60,15 +60,26 @@ Windows 下 `Ctrl` 等价于 `⌘`。Esc：先收面板，再取消选中。
 | `js/shapes.js` | 40 个图形的 SVG 定义与主色重生成 |
 | `js/pixel.js` `crop.js` `local-fonts.js` `export.js` | 像素编辑、裁剪、本机字体、PNG 导出 |
 | `js/blobs.js` | 图片本体进 IndexedDB，结构进 localStorage |
-| `tests/run-all.js` | 两层验证闸门：纯函数单测 + 真 Chrome 冒烟（36 段 / 270 条断言） |
+| `tools/make-seed.js` | 把「存档（导出 JSON）」转成内置模板种子，顺带查重名、查引用式图片（种子必须全内联，换台机器才打得开） |
+| `tests/run-all.js` | 两层验证闸门：72 条纯函数单测 + 真 Chrome 冒烟（34 段 / 270 条断言） |
 | `AGENTS.md` | 改代码前该读的约定和坑，**也是这个仓库的 contributor guide** |
+
+## 改完之后怎么验证
+
+```bash
+node tests/run-all.js          # 两层都跑；退出码非 0 就是有东西改坏了
+node tests/run-all.js unit     # 只跑纯函数单测，秒级
+node tests/run-all.js smoke 20 # 只跑冒烟的第 20 段（段号见 tests/smoke.js）
+```
+
+单测层是纯 Node，冒烟层要真起一个浏览器：它按 `/Applications/Google Chrome.app/...` 找 Chrome（可用环境变量 `CHROME_PATH` 指到别处），在 headless 里点界面、读 DOM 断言。冒烟**找控件靠界面上的中文文案**，所以改文案前先去 `tests/smoke.js` 里搜一遍那句话，否则绿的是测试、坏的是产品。每一段在验什么、以及坐标系那几个坑，都写在 `AGENTS.md` 里。
 
 ## 已知边界
 
 - **单画布**，没有多页、没有图层面板；元素是平铺数组 + 可选分组。
-- 图片本体是 base64 内联在两个种子文件里（`materials-data.js` 692KB、`templates-seed.js` 342KB）。首屏不解析，打开对应面板才注入 `<script>`——所以「素材面板第一次点开会有一点延迟」是设计，不是卡住。
+- 图片本体是 base64 内联在两个种子文件里（`materials-data.js` 676 KB、`templates-seed.js` 312 KB）。首屏不解析，打开对应面板才注入 `<script>`——所以「素材面板第一次点开会有一点延迟」是设计，不是卡住。
 - 导出走 DOM → SVG `foreignObject` → canvas 栅格化，元素越多加上图片越大时耗时按秒计；画布超像素上限会自动降倍率。
-- 背景色那行的「吸管取色」用的是 macOS 系统取色器：装了防截图保护的机器上会吸到不准的颜色，界面里那枚 `(i)` 就是在提示这件事。
+- 背景色那行的「吸管取色」用的是 macOS 系统取色器：某些软件开启屏幕内容保护时（聊天软件的防截图功能），它会吸到不准的颜色，界面里那枚 `(i)` 就是在提示这件事。
 - 移动端没有适配；键盘手势按 macOS 布局标注。
 - 数据在本机浏览器里：清站点数据 = 工程和图一起没了，长期保存请走「存档（导出 JSON）」。
 
@@ -79,4 +90,4 @@ Windows 下 `Ctrl` 等价于 `⌘`。Esc：先收面板，再取消选中。
 - Canvas defaults to 1000×1500 px. Undo/redo, grouping, smart alignment guides, ⌥-drag to duplicate, per-pixel editing (mosaic, blur, clone stamp, color replace), cropping.
 - Export a PNG at 1:1 canvas size, or a JSON archive that carries the whole project including images.
 - Best in Chrome or Edge — reading locally installed fonts relies on a Chromium-only API.
-- See `AGENTS.md` for the contributor guide: verification protocol, coordinate-model pitfalls, and the do-not-touch list.
+- Change it safely: `node tests/run-all.js` is the two-layer gate (unit tests plus a real-Chrome smoke suite). `AGENTS.md` is the contributor guide — what each smoke segment proves, the coordinate-model pitfalls, and the do-not-touch list.
