@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+# 冒烟脚本给 Chrome 开的 user-data-dir，路径拼错时会在仓库根留下这个 71MB 目录
+undefined/

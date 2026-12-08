@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海报工坊 · 本地海报编辑器</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 顶栏 -->
+  <header id="topbar">
+    <div class="tb-left">
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.7265448,3.90952757 C11.957949,3.8374562 12.2264652,3.84619212 12.4185743,3.93355136 C12.5478114,3.99295564 12.6770484,4.10687209 12.7682828,4.23951835 L12.8341456,4.35209881 L13.6991913,6.53161984 L14.765625,9.2578125 C14.8339844,9.43359375 14.9169922,9.52148438 15.0146484,9.52148438 C15.1192801,9.52148438 15.2253989,9.41725368 15.3191415,9.29868498 L15.6309526,8.87282531 C15.850424,8.5792367 16.0829581,8.2846087 16.0863872,8.2803795 C16.1998997,8.14038067 16.40625,8.05664063 16.574707,8.17382813 C16.7431641,8.29101563 16.7427457,8.49242185 16.6425585,8.6667402 L11.5802857,17.4302757 L11.5307679,17.5094341 C11.3906803,17.7315271 11.3430575,17.8331754 11.3369253,17.9447018 L11.3379604,18.0158605 C11.3488757,18.1731071 11.4252827,18.293226 11.5671815,18.3762173 L11.6719683,18.4373688 L14.2479773,18.4592086 L14.3287505,18.5094402 C14.4138897,18.5618557 14.499029,18.7081824 14.499029,18.8020936 L14.4784805,18.8641781 L14.1901308,19.5380444 C13.935744,20.1158791 13.524236,21.0331681 12.9556067,22.2899112 L10.3405453,23.3580775 L8.97419451,23.9062316 C8.63803056,24.0386101 8.46031301,24.1047993 8.44104187,24.1047993 C8.3559026,24.1047993 8.08520335,24.023992 8.00661325,23.9759445 C7.91492479,23.9191609 7.76865988,23.7575464 7.69880201,23.6352434 L2.40845098,8.66040311 L2.33373903,8.43326518 C2.2538221,8.1797756 2.24810386,8.10778317 2.26141612,8.02592521 L2.2742541,7.95978885 C2.30580378,7.81916184 2.40573429,7.63461039 2.51185518,7.53056797 C2.60119136,7.44273555 2.72253452,7.37470239 2.99998386,7.26266352 L11.4874026,3.99483212 L11.7265448,3.90952757 Z" fill="#3D7EFF" fill-rule="nonzero"></path><path d="M18.7843727,26.1435115 C18.7472607,26.1347755 18.6730367,26.1063838 18.6206433,26.077992 C18.3783238,25.9513211 18.2800862,25.8137303 18.1316382,25.387854 C18.0770618,25.2327914 15.7040773,18.4690024 15.6364025,18.283364 C15.47049,17.8378319 15.4508425,17.7482887 15.4923206,17.6106979 C15.5294326,17.4927629 15.5687276,17.4425314 15.6778806,17.3639081 L15.7542876,17.3093085 L17.2955269,17.2983886 L18.8367661,17.2874687 L18.9240884,17.2263173 C19.1074654,17.0996464 19.1795063,16.8353847 19.0856348,16.6322745 C19.0562824,16.565388 12.2290974,7.65614172 12.1915363,7.60806521 C11.9906949,7.34817147 11.9557659,7.24770835 12.0190746,7.09701367 C12.0845664,6.93976704 12.2090007,6.85459178 12.3639979,6.85459178 C12.516812,6.85677576 12.5233611,6.86114373 13.2874316,7.75439193 C13.4074998,7.89416671 15.1539465,9.89469325 15.2761978,10.034468 C15.6254872,10.4428725 15.7346401,10.5149438 15.994424,10.5171278 C16.1559704,10.5171278 22.6789489,8.42487408 22.903804,8.43579398 C23.0566181,8.44234593 23.1155606,8.45763379 23.2312627,8.51223332 C23.3971752,8.59085663 23.4604839,8.64327217 23.5696368,8.7895989 C23.6853389,8.94684552 23.7442815,9.07351642 23.8294207,9.35306598 C23.8708988,9.4884728 27.5820982,22.066019 27.6366746,22.2451055 C27.7196309,22.5181031 27.7349123,22.6032783 27.7370953,22.758341 C27.7392784,22.9221396 27.7305461,22.9592672 27.6716036,23.0881221 C27.5406201,23.3611197 27.3768907,23.4790547 26.9228145,23.6231974 C26.7481699,23.677797 19.279927,26.1151197 19.1816893,26.1413275 C19.0834517,26.1675352 18.8891595,26.1697192 18.7843727,26.1435115 Z" fill="#FF770F" fill-rule="nonzero" transform="translate(19.8639, 16.5084) scale(-1, 1) rotate(-180) translate(-19.8639, -16.5084)"></path></svg>
+        <span>海报工坊</span>
+        <span class="build-tag">r149</span>
+      </div>
+      <div class="tb-menu" id="file-menu">
+        <button id="btn-file-menu" class="tb-btn" title="新建 / 存档 / 打开">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2"/><path d="M3 7h18l-2 12H5z"/></svg>
+          <span>文件</span>
+        </button>
+        <div class="tb-dropdown" id="file-menu-list" hidden>
+          <button id="btn-new" class="tb-item" type="button" title="清空画布，开一个新项目">新建项目</button>
+          <button id="btn-save-json" class="tb-item" type="button" title="导出 JSON 存档（含图片，可再次打开）">存档（导出 JSON）</button>
+          <button id="btn-open-json" class="tb-item" type="button" title="打开 JSON 存档（替换当前画布）">打开存档…</button>
+        </div>
+      </div>
+      <span class="tb-sep"></span>
+      <button id="btn-undo" class="tb-btn icon-only" title="撤销 (⌘Z)" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+      </button>
+      <button id="btn-redo" class="tb-btn icon-only" title="重做 (⇧⌘Z)" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+      </button>
+      <span class="tb-sep"></span>
+      <!-- 状态条只剩告警用途：平时的「已自动保存」不再占顶栏，写盘失败/多标签页冲突时才在这里出现 -->
+      <span id="save-indicator" class="save-indicator" hidden></span>
+      <!-- 视图缩放：从左侧栏搬到这里，改画布比例是高频动作，别藏在侧栏分组里 -->
+      <div class="zoom-ctrl tb-zoom">
+        <button class="tb-btn icon-only" id="zoom-out" title="缩小 (⌘-)">−</button>
+        <span id="zoom-label">100%</span>
+        <button class="tb-btn icon-only" id="zoom-in" title="放大 (⌘=)">＋</button>
+        <button class="tb-btn" id="zoom-1to1" title="快速回到 100%（1:1，⌘0）">1:1</button>
+        <button class="tb-btn" id="zoom-fit" title="适应窗口 (⇧1)">适应</button>
+      </div>
+    </div>
+    <div class="tb-right">
+      <!-- 作者署名只是文字，那枚 (i) 悬浮按用户要求撤了；界面现存唯一悬浮是「吸管取色」 -->
+      <span class="tb-author">作者：abububu903</span>
+      <button id="btn-export" class="tb-btn primary" title="导出 PNG（按画布尺寸 1:1）">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span>导出</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="main">
+    <!-- 左侧工具栏 -->
+    <aside id="toolbar">
+      <!-- 「插入」这组常显：标题去掉后没有可折叠的开关，六项直接摊开 -->
+      <div class="tool-group" id="grp-insert">
+        <div class="tool-group-body">
+        <button class="tool-btn" id="tool-rect" title="插入矩形（⌘⇧R）">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>
+          <span>矩形</span>
+        </button>
+        <button class="tool-btn" id="tool-text" title="插入文字（⌘⇧T）">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>
+          <span>文字</span>
+        </button>
+        <button class="tool-btn" id="tool-image" title="插入图片（也可直接拖入画布或粘贴）">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>图片</span>
+        </button>
+        <button class="tool-btn" id="btn-shape" title="插入图形（单色 SVG，可在属性面板换主色）">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          <span>图形</span>
+        </button>
+        <button class="tool-btn" id="btn-material" title="插入素材（点一下按原尺寸插进画布）">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 5.2 5.4.4-4.1 3.6 1.3 5.3L12 14.9 7.3 17.5l1.3-5.3L4.5 8.6l5.4-.4z"/></svg>
+          <span>素材</span>
+        </button>
+        <button class="tool-btn" id="btn-tpl-open" title="插入模板（整版 / 组件）">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 20V9"/></svg>
+          <span>模板</span>
+        </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- 中间工作区 -->
+    <section id="workspace">
+      <!-- 模板选择面板：贴在侧栏右侧展开，整版/组件 分页看（保存的模板按类型归到对应页） -->
+      <div id="tpl-panel" class="tpl-panel" hidden>
+        <div class="tpl-tabs">
+          <button class="tpl-tab is-on" type="button" data-tab="page">整版</button>
+          <button class="tpl-tab" type="button" data-tab="component">组件</button>
+        </div>
+        <div id="tpl-list" class="tpl-list"></div>
+      </div>
+      <!-- 图形面板：与模板面板各自独立，同时只开一个 -->
+      <div id="shape-panel" class="tpl-panel" hidden>
+        <div class="tpl-head">图形</div>
+        <div id="shape-list" class="tpl-list"></div>
+      </div>
+      <!-- 素材面板 -->
+      <div id="material-panel" class="tpl-panel" hidden>
+        <div class="tpl-head">素材</div>
+        <div id="material-list" class="tpl-list"></div>
+      </div>
+      <div id="viewport">
+        <div id="scaler">
+          <div id="stage">
+            <div id="el-layer"></div>
+            <div id="guides"></div>
+            <div id="overlay"><!-- 选择框与手柄画在这一层（每次 renderSelection 整层重建） --></div>
+          </div>
+        </div>
+      </div>
+      <div id="hud" class="hud" hidden></div>
+    </section>
+
+    <!-- 右侧属性面板 -->
+    <aside id="inspector">
+      <!-- 画布设置固定在属性上方：改尺寸/背景不依赖选中某个元素，默认展开 -->
+      <div class="insp-sec" id="canvas-sec">
+        <button class="insp-sec-title" type="button">
+          <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          画布
+        </button>
+        <div class="tool-form">
+          <label class="tf-row"><span>预设</span>
+            <select id="canvas-preset"></select>
+          </label>
+          <!-- 宽和高并成一行，结构照抄属性面板「坐标」那行（.ip-pair + .u 的后缀角标） -->
+          <label class="tf-row"><span>尺寸</span>
+            <div class="ip-pair">
+              <div class="u" data-u="宽"><input type="number" id="canvas-w" min="100" max="6000" step="1"></div>
+              <div class="u" data-u="高"><input type="number" id="canvas-h" min="100" max="12000" step="1"></div>
+            </div>
+          </label>
+          <div class="tf-row"><span>背景</span>
+            <input type="color" id="canvas-bg" value="#FFFFFF">
+            <span class="tf-tip" data-tip="吸色不准时，请缩小或关闭防截图保护的软件"><span class="tf-hint-text">吸管取色</span><span class="tf-hint">i</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="insp-title" id="insp-title">
+        <span>属性</span>
+        <div class="insp-title-actions" id="insp-actions" hidden>
+          <button class="insp-icon-btn" id="btn-insp-group" title="编组">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="insp-icon-btn" id="btn-insp-dup" title="复制">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+          </button>
+          <button class="insp-icon-btn insp-icon-btn-danger" id="btn-insp-del" title="删除">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="insp-body" class="insp-body"></div>
+    </aside>
+  </div>
+</div>
+
+<input type="file" id="file-image" accept="image/*" multiple hidden>
+<input type="file" id="file-json" accept="application/json,.json" hidden>
+
+<script src="js/blobs.js"></script>
+<script src="js/model.js"></script>
+<script src="js/history.js"></script>
+<script src="js/view.js"></script>
+<script src="js/text.js"></script>
+<script src="js/sel-echo.js"></script>
+<script src="js/image.js"></script>
+<script src="js/crop.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/interaction.js"></script>
+<script src="js/local-fonts.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/commands.js"></script>
+<script src="js/canvas-panel.js"></script>
+<script src="js/topbar.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/form-image.js"></script>
+<script src="js/form-pixel.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/fill-picker.js"></script>
+<script src="js/export.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+# 海报工坊 · 本地海报编辑器
+
+原生 JS 写的海报编辑器：拖拽排版、套模板、改字体、导 PNG，全流程跑在你自己的浏览器里，**图片不上传任何服务器**。零 npm 依赖、零构建步骤。
+
+<!-- Pages 链接我用 curl 确认返回 200 之后再加这行：[打开工具 →](https://abububu903.github.io/poster-studio/) -->
+
+作者：abububu903 · 许可见 [LICENSE](LICENSE)（© abububu903，保留所有权利）
+
+## 打开就用
+
+- **下载仓库，双击 `index.html`** 就能用。实测（Chrome headless，`file://` 直接打开）：应用正常启动、无未捕获异常，localStorage 和 IndexedDB 都可用，素材/模板种子按需注入成功。
+- 想边改边看：`node tests/serve.js` → http://127.0.0.1:8801/index.html （这台内置静态服务带 `no-store`，改完代码刷新一定是新包）
+- 不用装任何东西，也不用联网：页面里没有一条外部 `http(s)://` 引用，字体读的是你本机已装的字体。
+- **建议用 Chrome / Edge**：「读取本机字体」（`queryLocalFonts`）是 Chromium 独有能力，Safari / Firefox 下这一项会缺。
+
+## 一个例子
+
+1. 打开就是 1000×1500 白底画布（手机海报常用比例），尺寸和背景色在右侧「画布」分区随时改。
+2. 左侧「模板」→ 整版那档，点内置的「整版」：画布落下 **20 个元素**（5 组 + 2 件散件），自动进入编辑态。
+3. 双击标题直接改字，右侧挑本机字体、调字号字重；点「图形」插一枚「爆炸贴」（固有尺寸 200×200），拖到角上换主色。
+4. 按住 **⌥ 拖动** = 原地复制一份；多选后 **⌘G** 编组，**⌘⇧G** 拆组。
+5. 右上「导出」→ 按画布尺寸 1:1 出一张 1000×1500 的 PNG。中间任何一步做坏了，**⌘Z** 一路退回去。
+
+## 有什么
+
+| 分区 | 内容 |
+| --- | --- |
+| 插入 | 矩形 / 文字 / 图片 / 图形 / 素材 / 模板（侧栏六项） |
+| 图形 | 40 个单色 SVG：基础 10、箭头 8、装饰 12、标签气泡 10。换主色 = 重新生成，可自由拉扁拉伸、可旋转 |
+| 素材 | 内置 12 张 PNG（元素 7 / 背景 1 / 标题 4），点一下**按原图尺寸**插进画布，画布尺寸不动 |
+| 模板 | 两档：**整版**（1 条内置）和**组件**（6 条内置）。套用即进入编辑态，改完点右面板「更新模板」原地覆盖那一条；增件删件都存得回去 |
+| 文字 | 读本机已装字体、字号/字重/行距/字距、下划线删除线、阴影 |
+| 图片 | 本地文件、直接拖入画布、或粘贴；裁剪；像素级编辑：马赛克 / 模糊 / 复制图章 / 按容差换色（在图上点选吸色，最多 6 个色点） |
+| 画布 | 尺寸、背景色、缩放（± / 1:1 / 适应）、智能吸附对齐 |
+| 存档 | 「文件 → 存档（导出 JSON）」把整份工程（含图）打成一个文件，「打开存档…」原样读回；平时改动自动存在本机 |
+| 导出 | PNG，按画布尺寸 1:1 栅格化 |
+
+## 快捷键
+
+| 键 | 作用 | 键 | 作用 |
+| --- | --- | --- | --- |
+| ⌘Z / ⇧⌘Z | 撤销 / 重做 | ⌘C / ⌘X / ⌘V | 复制 / 剪切 / 粘贴 |
+| ⌘A | 全选 | ⌘D | 原地复制选中 |
+| ⌘G / ⇧⌘G | 编组 / 拆组 | ⌘⇧R / ⌘⇧T | 插矩形 / 插文字 |
+| Delete | 删除选中 | 方向键 | 1px 微调 |
+| ⌘+ / ⌘− / ⌘0 | 放大 / 缩小 / 1:1 | ⌥ + 拖动 | 拖动的同时复制 |
+
+Windows 下 `Ctrl` 等价于 `⌘`。Esc：先收面板，再取消选中。
+
+## 文件说明
+
+| 路径 | 是什么 |
+| --- | --- |
+| `index.html` | 页面骨架；`<script>` 的书写顺序就是依赖顺序，`app.js` 最后 |
+| `css/app.css` | 全部样式，单文件 |
+| `js/interaction.js` | 选中 / 移动 / 缩放 / 旋转 / 吸附，交互主战场 |
+| `js/model.js` `view.js` `history.js` | 状态、渲染、撤销栈 |
+| `js/templates.js` + `js/templates-seed.js` | 模板逻辑 + 内置模板种子（图片 base64 内联） |
+| `js/materials.js` + `js/materials-data.js` | 素材库 + 内置素材种子（base64 内联） |
+| `js/shapes.js` | 40 个图形的 SVG 定义与主色重生成 |
+| `js/pixel.js` `crop.js` `local-fonts.js` `export.js` | 像素编辑、裁剪、本机字体、PNG 导出 |
+| `js/blobs.js` | 图片本体进 IndexedDB，结构进 localStorage |
+| `tests/run-all.js` | 两层验证闸门：纯函数单测 + 真 Chrome 冒烟（36 段 / 270 条断言） |
+| `AGENTS.md` | 改代码前该读的约定和坑，**也是这个仓库的 contributor guide** |
+
+## 已知边界
+
+- **单画布**，没有多页、没有图层面板；元素是平铺数组 + 可选分组。
+- 图片本体是 base64 内联在两个种子文件里（`materials-data.js` 692KB、`templates-seed.js` 342KB）。首屏不解析，打开对应面板才注入 `<script>`——所以「素材面板第一次点开会有一点延迟」是设计，不是卡住。
+- 导出走 DOM → SVG `foreignObject` → canvas 栅格化，元素越多加上图片越大时耗时按秒计；画布超像素上限会自动降倍率。
+- 背景色那行的「吸管取色」用的是 macOS 系统取色器：装了防截图保护的机器上会吸到不准的颜色，界面里那枚 `(i)` 就是在提示这件事。
+- 移动端没有适配；键盘手势按 macOS 布局标注。
+- 数据在本机浏览器里：清站点数据 = 工程和图一起没了，长期保存请走「存档（导出 JSON）」。
+
+## English
+
+- A local poster editor written in plain JavaScript — no dependencies, no build step. Open `index.html` and it runs; nothing you draw or upload leaves your machine.
+- Insert rectangles, text, your own images, 40 one-color vector shapes, 12 built-in bitmap assets; apply templates in two tiers (full page / component) and overwrite them in place after editing.
+- Canvas defaults to 1000×1500 px. Undo/redo, grouping, smart alignment guides, ⌥-drag to duplicate, per-pixel editing (mosaic, blur, clone stamp, color replace), cropping.
+- Export a PNG at 1:1 canvas size, or a JSON archive that carries the whole project including images.
+- Best in Chrome or Edge — reading locally installed fonts relies on a Chromium-only API.
+- See `AGENTS.md` for the contributor guide: verification protocol, coordinate-model pitfalls, and the do-not-touch list.

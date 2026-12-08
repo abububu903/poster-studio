@@ -1,0 +1,584 @@
+/* ===== 海报工坊 · 阶段一样式 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px; color: #26282c; background: #eef0f3;
+  overflow: hidden; user-select: none; -webkit-user-select: none;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ---- 顶栏 ---- */
+#topbar {
+  height: 48px; flex: none; background: #fff; border-bottom: 1px solid #e3e6ea;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+  z-index: 20;
+}
+.tb-left, .tb-right { display: flex; align-items: center; gap: 6px; }
+.logo { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; margin-right: 10px; color: #1f2329; }
+.logo-mark { width: 30px; height: 30px; flex: none; }
+.build-tag { font-size: 10px; font-weight: 400; color: #b3bac4; letter-spacing: .02em; }
+.tb-btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px;
+  border: none; border-radius: 6px; background: transparent; color: #3b4048;
+  font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.tb-btn:hover:not(:disabled) { background: #f0f2f5; }
+.tb-btn:disabled { opacity: .38; cursor: default; }
+.tb-btn.icon-only { padding: 0 7px; }
+.tb-btn.primary { background: #2f6bff; color: #fff; }
+.tb-btn.primary:hover:not(:disabled) { background: #2457d6; }
+.tb-sep { width: 1px; height: 20px; background: #e3e6ea; margin: 0 6px; }
+/* 「文件」下拉：新建 / 存档 / 打开 三个动作收在一处 */
+.tb-menu { position: relative; display: flex; align-items: center; }
+.tb-btn.is-open { background: #eef1f5; }
+.tb-dropdown {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; min-width: 156px;
+  display: flex; flex-direction: column; gap: 2px; padding: 4px;
+  background: #fff; border: 1px solid #e3e6ea; border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(20, 26, 36, .14);
+}
+/* display:flex 会盖掉 UA 的 [hidden]{display:none}，必须显式补一条 */
+.tb-dropdown[hidden] { display: none; }
+.tb-item {
+  border: none; background: none; font-family: inherit; cursor: pointer; text-align: left;
+  font-size: 13px; color: #3b4048; padding: 7px 8px; border-radius: 6px; white-space: nowrap;
+}
+.tb-item:hover { background: #f0f2f5; color: #1f2329; }
+/* 顶栏里的缩放条 */
+.tb-zoom { margin-left: 2px; }
+/* 告警位：平时整个收起（hidden），只有写盘失败/多标签页冲突时才有字，红色区别于过去的绿字 */
+.save-indicator { font-size: 12px; color: #d54941; max-width: 320px; }
+.save-indicator[hidden] { display: none; }
+
+/* ---- 主区三栏 ---- */
+#main { flex: 1; display: flex; min-height: 0; }
+
+/* ---- 左侧工具栏 ---- */
+#toolbar {
+  width: 70px; flex: none; background: #fff; border-right: 1px solid #e3e6ea;
+  display: flex; flex-direction: column; padding: 10px 6px; gap: 14px; overflow-y: auto;
+}
+/* 上下布局：图标在上、文字在下，配合 70px 的窄侧栏 */
+.tool-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; width: 100%; height: 54px; padding: 0;
+  border: none; border-radius: 7px; background: transparent; color: #3b4048; cursor: pointer;
+  font-size: 12px; font-family: inherit; margin-bottom: 2px;
+}
+.tool-btn:hover:not(:disabled) { background: #f0f2f5; }
+.tool-btn:disabled { opacity: .38; cursor: default; }
+.tool-btn svg { color: #5b6472; flex: none; }
+/* ---- 模板：工作区左侧的选择面板（入口在侧栏「插入」里） ---- */
+.tpl-panel {
+  position: absolute; left: 0; top: 0; bottom: 0; z-index: 50; width: 176px;
+  display: flex; flex-direction: column; background: #fff;
+  border-right: 1px solid #e3e6ea; box-shadow: 10px 0 26px rgba(20, 26, 36, .10);
+}
+/* display:flex 会盖掉 UA 的 [hidden]{display:none}，必须显式补一条 */
+.tpl-panel[hidden] { display: none; }
+.tpl-tabs {
+  display: flex; align-items: center; gap: 2px; padding: 8px 8px 6px;
+  border-bottom: 1px solid #eceef1; flex: none;
+}
+.tpl-tab {
+  border: none; background: none; cursor: pointer; font-family: inherit;
+  font-size: 12px; color: #5b6472; padding: 5px 6px; border-radius: 6px; white-space: nowrap;
+}
+.tpl-tab:hover { background: #f0f2f5; }
+.tpl-tab.is-on { background: #e8f0ff; color: #2f6bff; font-weight: 500; }
+/* 形状/素材面板没有分页，只有一行标题，高度与模板面板的 tab 行对齐 */
+.tpl-head {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  padding: 11px 10px 10px; border-bottom: 1px solid #eceef1;
+  font-size: 12px; font-weight: 600; color: #1f2329;
+}
+/* 面板标题行右侧：× 只负责关闭（点画布不再收起面板） */
+.panel-close {
+  margin-left: auto; flex: none; width: 20px; height: 20px; padding: 0;
+  border: none; border-radius: 5px; background: none; cursor: pointer;
+  font-size: 16px; line-height: 1; color: #8a919c;
+}
+.panel-close:hover { background: #f0f2f5; color: #1f2329; }
+.tpl-list { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 10px 14px; }
+.tpl-note {
+  font-size: 12px; color: #8a919c; line-height: 1.55; margin-bottom: 8px;
+  padding: 7px 9px; background: #f7f8fa; border-radius: 6px;
+}
+.tpl-grid { display: flex; flex-direction: column; gap: 8px; }
+/* 组件走两列：卡片缩一半，缩略图铺满卡片宽度（缩放比按真实宽度算，见 templates.js 的 compThumbW） */
+.tpl-grid.tpl-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tpl-cols .tpl-item { padding: 6px; gap: 4px; }
+.tpl-cols .tpl-thumb { width: 100%; height: 68px; }
+.tpl-cols .tpl-name { font-size: 11px; }
+.tpl-item {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  padding: 8px; border: 1px solid #e9ecf1; border-radius: 9px; background: #fff; cursor: pointer;
+}
+.tpl-item:hover { border-color: #2f6bff; background: #f7f9ff; }
+/* 画布上正挂着这套元素：卡片描蓝 = 右面板那枚按钮现在是「更新模板」，长相照抄形状格子的选中态 */
+.tpl-item.is-editing { border-color: #2f6bff; box-shadow: inset 0 0 0 1px #2f6bff; }
+.tpl-thumb {
+  width: 138px; height: 100px; flex: none; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: #f2f4f7; border-radius: 6px;
+}
+.tpl-wrap { position: relative; overflow: hidden; flex: none; }
+.tpl-stage {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(20, 26, 36, .07);
+}
+.tpl-name { font-size: 12px; color: #3b4048; line-height: 1.35; text-align: center; }
+.tpl-sec { font-size: 11px; color: #8a919c; margin: 10px 2px 6px; }
+.tpl-shgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tpl-shape {
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
+  border: 1px solid #e9ecf1; border-radius: 8px; background: #fff; cursor: pointer; padding: 5px;
+}
+.tpl-shape:hover { border-color: #2f6bff; background: #f7f9ff; }
+/* 双击形状进「替换为」态时，把当前那个形状标出来 */
+.tpl-shape.is-current { border-color: #2f6bff; background: #eaf0ff; box-shadow: inset 0 0 0 1px #2f6bff; }
+.tpl-shape img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tool-btn.is-open { background: #e8f0ff; color: #2f6bff; }
+.tool-btn.is-open svg { color: #2f6bff; }
+.tpl-del {
+  position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; display: none;
+  align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%;
+  background: rgba(31, 35, 41, .72); color: #fff; font-size: 14px; line-height: 1; cursor: pointer;
+}
+.tpl-item.is-user:hover .tpl-del { display: flex; }
+.tpl-savebar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+/* 面板里「一行就一个动作」的按钮（保存为整版/组件模板、补回内置模板）：
+   吃掉整行宽度让右缘跟容器齐平，长相照抄「层级」那排的 .ip-actions button */
+.tpl-action {
+  display: block; width: 100%; min-width: 0; height: 28px; padding: 0;
+  border: 1px solid #dde1e6; border-radius: 6px; background: #fff;
+  color: #3b4048; font-size: 12px; font-family: inherit; cursor: pointer;
+}
+.tpl-action:hover { border-color: #2f6bff; color: #2f6bff; }
+.tpl-input {
+  flex: 1 1 100%; min-width: 0; border: 1px solid #c6ccd4; border-radius: 7px;
+  padding: 7px 8px; font-size: 13px; font-family: inherit; color: #1f2329;
+}
+.tpl-input:focus { outline: none; border-color: #2f6bff; }
+.tpl-mini {
+  border: 1px solid #c6ccd4; background: #fff; color: #5b6472; border-radius: 7px;
+  padding: 7px 10px; font-size: 13px; font-family: inherit; cursor: pointer; flex: none;
+}
+.tpl-mini:hover { border-color: #98a0ab; color: #1f2329; }
+.tpl-mini.is-on { background: #2f6bff; border-color: #2f6bff; color: #fff; }
+.tool-form { display: flex; flex-direction: column; gap: 6px; }
+.tf-row { display: flex; align-items: center; gap: 8px; }
+.tf-row > span { width: 30px; flex: none; color: #5b6472; }
+.tf-row select, .tf-row input[type="number"] {
+  flex: 1; min-width: 0; height: 26px; border: 1px solid #dde1e6; border-radius: 6px;
+  padding: 0 5px; font-size: 12.5px; font-family: inherit; background: #fff; color: #26282c;
+}
+.tf-row input[type="color"] {
+  width: 40px; height: 28px; border: 1px solid #dde1e6; border-radius: 6px; padding: 2px; background: #fff; cursor: pointer;
+}
+/* 「色块」后面的悬浮说明。走 CSS 气泡而不是原生 title：title 要悬停近一秒才出、
+   而且只有 14px 那枚圆点能触发（用户报「悬浮没有文字」）。
+   气泡 right:0 往左长、宽 150px（= 触发点右缘到面板内容左缘的可用宽度）：#inspector 是 overflow:auto，探到面板左边界外会被静默裁掉
+   （往左溢出连 scrollWidth 都不涨，量不到，只能靠 150 这个数收着）。 */
+.tf-row > .tf-tip {
+  width: auto; flex: none; position: relative;
+  display: flex; align-items: center; gap: 4px; cursor: help;
+}
+.tb-author { font-size: 12px; color: #8892a0; white-space: nowrap; }
+.tf-hint-text { white-space: nowrap; }
+.tf-hint {
+  width: 14px; height: 14px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #c6ccd4; border-radius: 50%;
+  color: #8892a0; font-size: 10px; font-style: italic; line-height: 1;
+}
+.tf-tip:hover .tf-hint { border-color: #2f6bff; color: #2f6bff; }
+.tf-tip::after {
+  content: attr(data-tip);
+  position: absolute; top: 22px; right: 0; width: 150px;
+  padding: 6px 8px; border-radius: 6px; background: #2b2f36; color: #fff;
+  font-size: 12px; font-style: normal; font-weight: 400; line-height: 1.5; text-align: left;
+  white-space: normal; opacity: 0; visibility: hidden; pointer-events: none; z-index: 60;
+}
+.tf-tip:hover::after { opacity: 1; visibility: visible; }
+.tf-row select:focus, .tf-row input:focus { outline: none; border-color: #2f6bff; }
+.zoom-ctrl { display: flex; align-items: center; gap: 4px; }
+#zoom-label { width: 44px; text-align: center; color: #5b6472; font-variant-numeric: tabular-nums; }
+
+/* ---- 工作区 ---- */
+#workspace { flex: 1; position: relative; min-width: 0; background: #e8eaee; overflow: hidden; }
+#viewport { position: absolute; inset: 0; overflow: auto; display: flex; }
+/* 居中靠 auto 外边距，不靠 align-items/justify-content: safe center：
+   画布比工作区高时（1:1 的竖版海报），单纯居中的上半截溢出是滚不回去的。
+   safe 关键字能治，但 Chrome 115 以前整条声明作废、老内核行为不一；
+   auto 边距在没有 free space 时归 0，两种情况都落在「顶对齐 + 可滚到底」。 */
+#scaler { position: relative; flex: none; margin: auto; }
+#stage {
+  position: absolute; top: 0; left: 0; transform-origin: 0 0;
+  background: #fff; box-shadow: 0 2px 14px rgba(20, 26, 36, .16);
+}
+#el-layer, #guides, #overlay { position: absolute; inset: 0; }
+#el-layer { overflow: hidden; } /* 超出画布的元素部分裁切隐藏 */
+#guides, #overlay { pointer-events: none; }
+
+.el { position: absolute; top: 0; left: 0; transform-origin: center center; cursor: move; }
+
+/* 插入回执：新元素外框闪一下。用 outline 是为了不去抢元素自己的阴影 */
+@keyframes ps-insert-flash {
+  from { outline: 3px solid rgba(47, 107, 255, .85); outline-offset: 1px; }
+  to { outline: 3px solid rgba(47, 107, 255, 0); outline-offset: 1px; }
+}
+.el.el-flash { animation: ps-insert-flash .5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .el.el-flash { animation: none; } }
+
+/* 按住空格：整块工作区都是抓手，元素自己的光标让位 */
+body.space-pan #viewport, body.space-pan .el { cursor: grab; }
+body.space-pan.panning #viewport, body.space-pan.panning .el { cursor: grabbing; }
+/* 裁剪、像素编辑期间元素拖不动，光标别装作能拖 */
+body.crop-editing .el, body.pixel-editing .el { cursor: default; }
+
+/* ---- 文字元素 ---- */
+.el-text { color: #333; }
+.el-text.editing {
+  outline: 2px solid #2f6bff; cursor: text;
+  user-select: text; -webkit-user-select: text;
+}
+
+/* ---- 图片元素 ---- */
+.el-image img { pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.el-img-frame { position: absolute; inset: 0; pointer-events: none; box-sizing: border-box; }
+
+/* ---- 图片裁剪模式 ---- */
+.crop-box { position: absolute; top: 0; left: 0; z-index: 70; overflow: hidden; }
+.crop-img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.crop-win {
+  position: absolute; cursor: move; border: 1px solid #fff;
+  box-shadow: 0 0 0 9999px rgba(15, 18, 22, .55);
+  background:
+    linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 33.33% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 66.66% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 33.33% / 100% 1px no-repeat,
+    linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 66.66% / 100% 1px no-repeat;
+}
+.crop-handle { pointer-events: auto; }
+.crop-handle[data-handle="nw"], .crop-handle[data-handle="se"] { cursor: nwse-resize; }
+.crop-handle[data-handle="ne"], .crop-handle[data-handle="sw"] { cursor: nesw-resize; }
+.crop-handle[data-handle="n"], .crop-handle[data-handle="s"] { cursor: ns-resize; }
+.crop-handle[data-handle="e"], .crop-handle[data-handle="w"] { cursor: ew-resize; }
+
+/* ---- 像素编辑模式 ---- */
+.px-box {
+  position: absolute; top: 0; left: 0; z-index: 70; transform-origin: center center;
+  cursor: none; overflow: hidden;   /* 挂进元素内：圆角/描边沿用元素样式，画布被同样裁切 */
+}
+.px-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.px-mask { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.px-cursor {
+  position: absolute; border: 1px solid #fff; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .55);
+}
+/* 吸色放大镜 */
+.px-picker {
+  position: fixed; z-index: 200; display: none; pointer-events: none;
+  background: #1f2329; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px;
+  padding: 6px; box-shadow: 0 8px 22px rgba(15, 18, 22, .4);
+}
+.px-picker-zoom { display: block; width: 88px; height: 88px; border-radius: 4px; }
+.px-picker-info {
+  display: flex; align-items: center; gap: 6px; margin-top: 6px;
+  font-size: 11px; color: #fff; font-variant-numeric: tabular-nums;
+}
+.px-picker-sw {
+  width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, .55);
+  background-image: linear-gradient(45deg, #c8ccd2 25%, transparent 25%, transparent 75%, #c8ccd2 75%),
+    linear-gradient(45deg, #c8ccd2 25%, #fff 25%, #fff 75%, #c8ccd2 75%);
+  background-size: 8px 8px; background-position: 0 0, 4px 4px;
+}
+.px-picker.is-transparent .px-picker-hex { color: #ffb4b4; }
+.px-rect {
+  position: absolute; pointer-events: none;
+  border: 1px dashed #fff; background: rgba(47, 107, 255, .18);
+}
+
+/* 换色：源色色块 */
+.rc-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.rc-chip {
+  width: 22px; height: 22px; padding: 0; cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, .25); border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);
+}
+.rc-chip:hover { outline: 2px solid #2f6bff; outline-offset: 1px; }
+.px-srcmark {
+  position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; pointer-events: none;
+  border: 1px solid rgba(0, 0, 0, .6); border-radius: 50%;
+  background:
+    linear-gradient(#fff, #fff) center / 100% 1px no-repeat,
+    linear-gradient(#fff, #fff) center / 1px 100% no-repeat;
+}
+
+/* 框选矩形 */
+.marquee {
+  position: absolute; z-index: 60; pointer-events: none;
+  border: 1px solid #2f6bff; background: rgba(47, 107, 255, .08);
+}
+
+/* 右键菜单 */
+.ctx-menu {
+  position: fixed; z-index: 300; min-width: 138px; padding: 4px;
+  background: #fff; border: 1px solid #e3e6ea; border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(20, 26, 36, .18);
+}
+.ctx-item {
+  display: block; width: 100%; text-align: left; border: none; background: none;
+  padding: 6px 10px; font-size: 12.5px; font-family: inherit; color: #3b4048;
+  border-radius: 5px; cursor: pointer;
+}
+.ctx-item:hover:not(:disabled) { background: #f0f2f5; }
+.ctx-item:disabled { color: #c3c9d1; cursor: default; }
+.ctx-item.danger { color: #d54941; }
+.ctx-item.danger:hover { background: #fdf0ef; }
+.ctx-sep { height: 1px; background: #e3e6ea; margin: 4px 2px; }
+
+/* 吸附参考线 */
+.guide { position: absolute; background: #ff4d94; z-index: 50; pointer-events: none; }
+.guide-v { top: 0; bottom: 0; width: 1px; }
+.guide-h { left: 0; right: 0; height: 1px; }
+
+/* 选择框与手柄 */
+.sel-box { position: absolute; top: 0; left: 0; transform-origin: center center; pointer-events: none; }
+.ps-handle {
+  position: absolute; width: var(--hs); height: var(--hs); background: #fff;
+  border: 1.5px solid #2f6bff; border-radius: 2px; pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+.ps-handle[data-handle="rot"] {
+  border-radius: 50%; cursor: grab; background: #fff;
+}
+.rot-line { position: absolute; background: #2f6bff; pointer-events: none; }
+
+/* 选区回声：焦点移到右侧面板时 Chrome 不再绘制编辑区的选区，
+   这几块矩形是「这次字号/颜色打在哪儿」的可见凭据（见 js/sel-echo.js） */
+#sel-echo { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+#sel-echo > div {
+  position: absolute;
+  background: rgba(47, 107, 255, .28);
+  border: 1px solid rgba(47, 107, 255, .55);
+  border-radius: 2px;
+}
+
+.hud {
+  position: absolute; z-index: 60; background: rgba(31, 35, 41, .88); color: #fff;
+  padding: 4px 8px; border-radius: 5px; font-size: 12px; pointer-events: none;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* ---- 右侧属性面板 ---- */
+#inspector {
+  width: 248px; flex: none; background: #fff; border-left: 1px solid #e3e6ea;
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+.insp-title { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; font-weight: 600; font-size: 13px; color: #1f2329; }
+/* display:flex 会盖掉 UA 的 [hidden]{display:none}，必须显式补一条 */
+.insp-title[hidden] { display: none; }
+.insp-title-actions { display: flex; gap: 6px; }
+.insp-title-actions[hidden] { display: none; }
+.insp-icon-btn { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1.5px solid #dce0e6; border-radius: 7px; background: #fff; color: #3b4048; cursor: pointer; padding: 0; position: relative; }
+.insp-icon-btn[hidden] { display: none; }
+.insp-icon-btn:hover { background: #f0f2f5; border-color: #c3c9d2; }
+.insp-icon-btn::after {
+  content: attr(title);
+  position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%);
+  padding: 4px 8px; font-size: 12px; color: #fff; background: #1f2329; border-radius: 4px;
+  white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+  z-index: 100;
+}
+.insp-icon-btn:hover::after { opacity: 1; }
+.insp-icon-btn-danger { color: #d54941; border-color: #f0d0cc; }
+.insp-icon-btn-danger:hover { background: #fef0ef; border-color: #d54941; }
+.insp-body { padding: 0 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.insp-empty { color: #98a0ab; padding: 18px 2px; line-height: 1.8; }
+.insp-empty b { color: #5b6472; font-weight: 500; }
+/* 画布设置钉在「属性」上方：不跟着选中集重渲染，所以横向留白自己补，且不能被压扁 */
+#canvas-sec {
+  flex: none; margin-top: 0; padding: 10px 14px 12px; border-bottom: 1px solid #eef0f3;
+}
+.insp-sec { margin-top: 10px; padding-top: 10px; border-top: 1px solid #eef0f3; }
+.insp-sec:first-child { border-top: none; }
+.insp-sec-title {
+  display: flex; align-items: center; gap: 4px; width: 100%;
+  border: none; background: none; padding: 0; margin: 0 0 8px;
+  cursor: pointer; font-family: inherit; text-align: left;
+  font-size: 12px; color: #8a919c; font-weight: 500;
+}
+.insp-sec-title:hover { color: #5b6472; }
+/* 未启用的开关分区：标题按 disabled 处理，连 hover 反馈一起收掉（没有参数可看，展开收起是空转） */
+.insp-sec-title:disabled { cursor: default; pointer-events: none; }
+.insp-sec-title .chev { transition: transform .15s ease; color: #a8afba; flex: none; }
+.insp-sec.collapsed .insp-sec-title { margin-bottom: 0; }
+.insp-sec.collapsed .chev { transform: rotate(-90deg); }
+.insp-sec.collapsed > *:not(.insp-sec-title):not(.insp-sec-head) { display: none; }
+/* 标题同行控件：折叠时仍常显（它是展开该区的开关） */
+.insp-sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 20px; }
+/* 标题只占 .ip-row 那一列标签的宽度（44px），同行控件因此正好落在上面控件的起始线上。
+   这条 44px 是为「启用」勾选那一类定的（勾选要落在下面色块/数字框的起始线上）；
+   同行放别的（比如「读取本机字体」那枚蓝字）时标题走自然宽，压成 44px 会把「文字样式」裁掉一半 */
+.insp-sec-head .insp-sec-title { flex: none; width: auto; min-width: 0; margin: 0; white-space: nowrap; }
+.insp-sec-head:has(.ip-check-head) .insp-sec-title { width: 44px; overflow: hidden; }
+.insp-sec.collapsed .insp-sec-head { margin-bottom: 0; }
+.ip-check-head { margin: 0 !important; gap: 4px !important; flex: none; max-width: 62%; }
+.ip-check-head span { font-size: 11px; color: #5b6472; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 标题行右侧的蓝字入口：只有文字，没有框（跟 .ip-check-head 一样常显，折叠时也点得到） */
+.insp-head-link {
+  margin-left: auto; flex: none; border: none; background: none; padding: 0;
+  font-family: inherit; font-size: 12px; color: #2f6bff; cursor: pointer;
+}
+.insp-head-link:hover { text-decoration: underline; }
+.insp-head-link:disabled { color: #98a0ab; cursor: default; text-decoration: none; }
+/* 笔刷常显但不可操作（整图换色时） */
+.insp-sec.is-brush-off .ip-row { opacity: .45; pointer-events: none; }
+.insp-sec.is-brush-off .insp-sec-head { opacity: 1; }
+/* 标题旁 (i) 悬浮说明 */
+.sec-info {
+  position: relative; flex: none; width: 14px; height: 14px; border-radius: 50%;
+  border: 1px solid #c3c9d2; background: #fff; color: #8a919c;
+  font-size: 10px; font-style: italic; font-weight: 600; line-height: 12px; text-align: center;
+  cursor: help;
+}
+.sec-info:hover, .sec-info:focus { border-color: #2f6bff; color: #2f6bff; outline: none; }
+.sec-tip {
+  position: fixed; z-index: 300; display: none; max-width: 244px;
+  background: #1f2329; color: #dfe3e8; font-size: 11.5px; line-height: 1.65;
+  padding: 8px 10px; border-radius: 7px; box-shadow: 0 8px 22px rgba(15,18,22,.32);
+  pointer-events: none;
+}
+.sec-tip b { color: #fff; font-weight: 600; }
+.ip-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ip-row .lab { width: 44px; flex: none; color: #5b6472; }
+.ip-row input[type="number"], .ip-row input[type="text"], .ip-row select {
+  flex: 1; min-width: 0; height: 26px; border: 1px solid #dde1e6; border-radius: 6px;
+  padding: 0 6px; font-size: 12.5px; font-family: inherit; background: #fff; color: #26282c;
+}
+.ip-row input[type="range"] { flex: 1; min-width: 0; accent-color: #2f6bff; }
+.ip-row input[type="color"] {
+  width: 34px; height: 26px; flex: none; border: 1px solid #dde1e6; border-radius: 6px; padding: 2px; background: #fff; cursor: pointer;
+}
+.ip-row input:focus, .ip-row select:focus { outline: none; border-color: #2f6bff; }
+.ip-pair { display: flex; gap: 6px; flex: 1; min-width: 0; }
+.ip-pair .u { position: relative; flex: 1; min-width: 0; }
+.ip-pair .u::after {
+  content: attr(data-u); position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+  color: #a8afba; font-size: 11px; pointer-events: none;
+}
+.ip-pair .u input { width: 100%; padding-right: 20px; }
+/* 对齐：图标条（无框、hover 才起底色），六个一排放得下 220px 的面板内容宽 */
+.ip-align { display: flex; gap: 2px; }
+.ip-align button {
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  padding: 0; border: none; border-radius: 5px; background: transparent;
+  color: #5b6472; cursor: pointer;
+}
+.ip-align button:hover { background: #f0f2f5; color: #2f6bff; }
+.ip-align button:active { background: #e8f0ff; }
+.ip-check { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; cursor: pointer; }
+.ip-check input { accent-color: #2f6bff; width: 14px; height: 14px; }
+.ip-actions { display: flex; gap: 6px; margin-top: 4px; }
+.ip-actions button {
+  flex: 1; height: 28px; border: 1px solid #dde1e6; border-radius: 6px; background: #fff;
+  color: #3b4048; cursor: pointer; font-size: 12px; font-family: inherit;
+}
+.ip-actions button:hover { border-color: #2f6bff; color: #2f6bff; }
+/* 按钮行下面补一行间距，跟 .ip-row 的节奏对齐（文字面板的对齐行 ↔ 行距） */
+.ip-actions-pad { margin-bottom: 8px; }
+/* 带行名的按钮行（图片的「编辑」行）：吃掉 .ip-actions 自己的气口，跟左边标签同一条基线 */
+.ip-row > .ip-actions { flex: 1; min-width: 0; margin-top: 0; }
+.ip-row > .ip-actions button { padding: 0; }
+.val-tip { width: 34px; flex: none; text-align: right; color: #5b6472; font-variant-numeric: tabular-nums; }
+
+/* ---- 填充取色器弹窗 ---- */
+/* 触发钮跟「画布·背景」那个色块做成同一个长相（同款 40×28 / 边框 / 圆角 / padding），
+   所以这里不写 flex:1 占满整行，也不带「纯色/渐变」文字 */
+.fp-trigger {
+  display: flex; flex: none; width: 40px; height: 28px; padding: 2px;
+  border: 1px solid #dde1e6; border-radius: 6px;
+  background: #fff; cursor: pointer; font-family: inherit;
+}
+.fp-trigger:hover { border-color: #2f6bff; }
+.fp-swatch {
+  width: 100%; height: 100%; flex: none; border-radius: 3px;
+  background-image: linear-gradient(45deg, #c8ccd2 25%, transparent 25%, transparent 75%, #c8ccd2 75%),
+    linear-gradient(45deg, #c8ccd2 25%, #fff 25%, #fff 75%, #c8ccd2 75%);
+  background-size: 8px 8px; background-position: 0 0, 4px 4px;
+}
+.fp-popup {
+  position: fixed; z-index: 200; width: 220px; padding: 10px;
+  background: #fff; border: 1px solid #e3e6ea; border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(20,26,36,.22);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.fp-tabs { display: flex; gap: 4px; }
+.fp-tabs button {
+  flex: 1; height: 26px; border: 1px solid #dde1e6; border-radius: 6px;
+  background: #fff; color: #3b4048; cursor: pointer; font-family: inherit; font-size: 12px;
+}
+.fp-tabs button.is-on { background: #e8f0ff; border-color: #2f6bff; color: #2f6bff; font-weight: 500; }
+.fp-preview {
+  height: 28px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12);
+  background-image: linear-gradient(45deg, #c8ccd2 25%, transparent 25%, transparent 75%, #c8ccd2 75%),
+    linear-gradient(45deg, #c8ccd2 25%, #fff 25%, #fff 75%, #c8ccd2 75%);
+  background-size: 12px 12px; background-position: 0 0, 6px 6px;
+}
+.fp-color-native {
+  width: 40px; height: 28px; flex: none; border: 1px solid #dde1e6; border-radius: 6px;
+  padding: 2px; background: #fff; cursor: pointer;
+}
+.fp-row { display: flex; align-items: center; gap: 6px; }
+.fp-alpha-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+.fp-lab { width: 32px; flex: none; color: #5b6472; font-size: 12px; }
+.fp-angle {
+  flex: 1; min-width: 0; height: 26px; border: 1px solid #dde1e6; border-radius: 6px;
+  padding: 0 6px; font-size: 12px; font-family: inherit; color: #26282c;
+}
+.fp-angle:focus { outline: none; border-color: #2f6bff; }
+.fp-range { flex: 1; min-width: 0; accent-color: #2f6bff; }
+.fp-val { width: 34px; flex: none; text-align: right; color: #5b6472; font-size: 11px; font-variant-numeric: tabular-nums; }
+.fp-bar {
+  position: relative; height: 22px; border-radius: 5px; cursor: crosshair;
+  border: 1px solid rgba(0,0,0,.12);
+  background-image: linear-gradient(45deg, #c8ccd2 25%, transparent 25%, transparent 75%, #c8ccd2 75%),
+    linear-gradient(45deg, #c8ccd2 25%, #fff 25%, #fff 75%, #c8ccd2 75%);
+  background-size: 8px 8px; background-position: 0 0, 4px 4px;
+}
+.fp-handle {
+  position: absolute; top: -4px; bottom: -4px; width: 10px;
+  transform: translateX(-50%); border: 2px solid #fff; border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.35); cursor: ew-resize; z-index: 2;
+}
+.fp-handle.is-sel { border-color: #2f6bff; z-index: 3; box-shadow: 0 0 0 1px #2f6bff, 0 1px 3px rgba(0,0,0,.35); }
+.fp-sw-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.fp-sw {
+  width: 20px; height: 20px; border-radius: 4px; cursor: pointer;
+  border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15);
+}
+.fp-sw.is-sel { border-color: #2f6bff; }
+.fp-stop-editor { display: flex; flex-direction: column; gap: 6px; }
+.fp-del {
+  width: 100%; height: 24px; border: 1px solid #e3e6ea; border-radius: 5px;
+  background: #fff; color: #d54941; cursor: pointer; font-size: 11px; font-family: inherit;
+}
+.fp-del:hover { border-color: #d54941; background: #fdf0ef; }
+.fp-del-stop {
+  width: 28px; height: 28px; flex: none; border: 1px solid #e3e6ea; border-radius: 5px;
+  background: #fff; color: #d54941; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.fp-del-stop:hover { border-color: #d54941; background: #fdf0ef; }
+
+/* ---- 渐变方向手柄 ---- */
+.grad-dir-handle {
+  position: absolute; width: var(--hs); height: var(--hs);
+  background: #9b59b6; border: 2px solid #fff; border-radius: 50%;
+  pointer-events: auto; cursor: grab;
+  transform: translate(-50%, -50%); z-index: 5;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+.grad-dir-handle:hover { background: #8e44ad; }
