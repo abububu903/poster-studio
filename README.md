@@ -2,15 +2,16 @@
 
 原生 JS 写的海报编辑器：拖拽排版、套模板、改字体、导 PNG，全流程跑在你自己的浏览器里，**图片不上传任何服务器**。零 npm 依赖、零构建步骤。
 
-<!-- Pages 链接我用 curl 确认返回 200 之后再加这行：[打开工具 →](https://abububu903.github.io/poster-studio/) -->
+[打开工具 →](https://abububu903.github.io/poster-studio/) · [English](#english)
 
 作者：abububu903 · 许可见 [LICENSE](LICENSE)（© abububu903，保留所有权利）
 
 ## 打开就用
 
-- **下载仓库，双击 `index.html`** 就能用。实测（Chrome headless，`file://` 直接打开）：应用正常启动、无未捕获异常，localStorage 和 IndexedDB 都可用，素材/模板种子按需注入成功。
+- **点上面「打开工具」直接进编辑器**，不用注册、不用装东西；画的东西和你导入的图全在你自己浏览器的本地存储里，服务器上没有副本。
+- **下载仓库，双击 `index.html`** 同样能用。实测（Chrome headless，`file://` 直接打开）：应用正常启动、无未捕获异常，localStorage 和 IndexedDB 都可用，素材/模板种子按需注入成功。
 - 想边改边看：`node tests/serve.js` → http://127.0.0.1:8801/index.html （这台内置静态服务带 `no-store`，改完代码刷新一定是新包）
-- 不用装任何东西，也不用联网：页面里没有一条外部 `http(s)://` 引用，字体读的是你本机已装的字体。
+- 页面本身不联网：代码里没有任何外部 `http(s)://` 引用。上面三种打开方式（Pages、离线双击、本地静态服务）跑的是同一份代码。
 - **建议用 Chrome / Edge**：「读取本机字体」（`queryLocalFonts`）是 Chromium 独有能力，Safari / Firefox 下这一项会缺。
 
 ## 一个例子
@@ -81,11 +82,12 @@ node tests/run-all.js smoke 20 # 只跑冒烟的第 20 段（段号见 tests/smo
 - 导出走 DOM → SVG `foreignObject` → canvas 栅格化，元素越多加上图片越大时耗时按秒计；画布超像素上限会自动降倍率。
 - 背景色那行的「吸管取色」用的是 macOS 系统取色器：某些软件开启屏幕内容保护时（聊天软件的防截图功能），它会吸到不准的颜色，界面里那枚 `(i)` 就是在提示这件事。
 - 移动端没有适配；键盘手势按 macOS 布局标注。
-- 数据在本机浏览器里：清站点数据 = 工程和图一起没了，长期保存请走「存档（导出 JSON）」。
+- 数据在本机浏览器里：清站点数据 = 工程和图一起没了，长期保存请走「存档（导出 JSON）」。换浏览器 / 换机器时，那份 JSON 就是唯一的搬运方式。
+- 演示站挂在 `github.io` 上，中国大陆访问时好时坏。打不开就按上面第 2 条下载仓库双击 `index.html`，功能是同一份，不需要服务器。
 
 ## English
 
-- A local poster editor written in plain JavaScript — no dependencies, no build step. Open `index.html` and it runs; nothing you draw or upload leaves your machine.
+- [Open the tool →](https://abububu903.github.io/poster-studio/) — a local poster editor written in plain JavaScript: no dependencies, no build step. Download the repo and open `index.html` and it runs too; nothing you draw or upload leaves your machine.
 - Insert rectangles, text, your own images, 40 one-color vector shapes, 12 built-in bitmap assets; apply templates in two tiers (full page / component) and overwrite them in place after editing.
 - Canvas defaults to 1000×1500 px. Undo/redo, grouping, smart alignment guides, ⌥-drag to duplicate, per-pixel editing (mosaic, blur, clone stamp, color replace), cropping.
 - Export a PNG at 1:1 canvas size, or a JSON archive that carries the whole project including images.
